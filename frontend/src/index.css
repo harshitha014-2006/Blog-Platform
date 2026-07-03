@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans transition-colors duration-300;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body.dark {
+    @apply bg-zinc-950 text-zinc-100;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass {
+  @apply bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-white/20 dark:border-zinc-800/40;
+}
+
+.glass-card {
+  @apply bg-white/60 dark:bg-zinc-900/60 backdrop-blur-md border border-white/30 dark:border-zinc-800/40 shadow-xl shadow-slate-100/40 dark:shadow-black/20 rounded-2xl;
+}
+
+.glass-input {
+  @apply bg-white/40 dark:bg-zinc-900/40 border border-slate-200 dark:border-zinc-800 focus:border-primary-500 focus:dark:border-primary-500 rounded-lg outline-none transition-all duration-200;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-zinc-800 rounded-full hover:bg-slate-400 dark:hover:bg-zinc-700;
+}
+
+/* Pulse Glow Keyframe */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.glow-effect {
+  position: relative;
+}
+
+.glow-effect::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #8b5cf6, #ec4899, #3b82f6);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.3s ease;
+}
+
+.glow-effect:hover::after {
+  opacity: 0.5;
+}
+
+/* Floating Mesh Glow backgrounds */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  background-color: #fff1f2; /* Beautiful baby pink background */
+  transition: background-color 0.3s ease;
+}
+
+body.dark .mesh-bg {
+  background-color: #09090b;
+}
+
+.mesh-circle-1 {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 45vw;
+  height: 45vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.22) 0%, rgba(251, 113, 133, 0) 70%); /* Bright rose pink glow */
+  filter: blur(50px);
+  animation: floatCircle1 20s infinite alternate ease-in-out;
+}
+
+body.dark .mesh-circle-1 {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, rgba(99, 102, 241, 0) 70%);
+}
+
+.mesh-circle-2 {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 164, 186, 0.2) 0%, rgba(254, 205, 211, 0) 70%); /* Soft baby pink/peach glow */
+  filter: blur(60px);
+  animation: floatCircle2 25s infinite alternate ease-in-out;
+}
+
+body.dark .mesh-circle-2 {
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.06) 0%, rgba(244, 63, 94, 0) 70%);
+}
+
+@keyframes floatCircle1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(80px, 40px) scale(1.1); }
+}
+
+@keyframes floatCircle2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-100px, -60px) scale(1.15); }
+}
+
